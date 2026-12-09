@@ -28,6 +28,11 @@ public abstract class Fossil
         return _id;
     }
 
+    public void UpdateId(string id)
+    {
+        _id = ValidateRequiredText(id, nameof(id));
+    }
+
     public string GetName()
     {
         return _name;
