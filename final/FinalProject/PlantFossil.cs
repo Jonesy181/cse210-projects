@@ -7,19 +7,33 @@ public class PlantFossil : Fossil
         DiscoverySite discoverySite, string plantGroup, string plantPart)
         : base(id, name, geologicalPeriod, discoveryDate, notes, discoverySite)
     {
-        _plantGroup = plantGroup;
-        _plantPart = plantPart;
+        _plantGroup = ValidateRequiredText(plantGroup, nameof(plantGroup));
+        _plantPart = ValidateRequiredText(plantPart, nameof(plantPart));
+    }
+
+    public string GetPlantGroup()
+    {
+        return _plantGroup;
+    }
+
+    public string GetPlantPart()
+    {
+        return _plantPart;
     }
 
     public void UpdateFeatures(string plantGroup, string plantPart)
     {
-        _plantGroup = plantGroup;
-        _plantPart = plantPart;
+        string validatedGroup = ValidateRequiredText(plantGroup, nameof(plantGroup));
+        string validatedPart = ValidateRequiredText(plantPart, nameof(plantPart));
+
+        _plantGroup = validatedGroup;
+        _plantPart = validatedPart;
     }
 
     public override string GetDescription()
     {
         return GetBasicDescription() + "\n" +
+               "Fossil type: Plant\n" +
                $"Plant group: {_plantGroup}\n" +
                $"Plant part: {_plantPart}";
     }

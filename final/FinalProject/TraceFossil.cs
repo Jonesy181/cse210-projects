@@ -7,19 +7,33 @@ public class TraceFossil : Fossil
         DiscoverySite discoverySite, string traceType, string possibleMaker)
         : base(id, name, geologicalPeriod, discoveryDate, notes, discoverySite)
     {
-        _traceType = traceType;
-        _possibleMaker = possibleMaker;
+        _traceType = ValidateRequiredText(traceType, nameof(traceType));
+        _possibleMaker = ValidateRequiredText(possibleMaker, nameof(possibleMaker));
+    }
+
+    public string GetTraceType()
+    {
+        return _traceType;
+    }
+
+    public string GetPossibleMaker()
+    {
+        return _possibleMaker;
     }
 
     public void UpdateFeatures(string traceType, string possibleMaker)
     {
-        _traceType = traceType;
-        _possibleMaker = possibleMaker;
+        string validatedType = ValidateRequiredText(traceType, nameof(traceType));
+        string validatedMaker = ValidateRequiredText(possibleMaker, nameof(possibleMaker));
+
+        _traceType = validatedType;
+        _possibleMaker = validatedMaker;
     }
 
     public override string GetDescription()
     {
         return GetBasicDescription() + "\n" +
+               "Fossil type: Trace\n" +
                $"Trace type: {_traceType}\n" +
                $"Possible maker: {_possibleMaker}";
     }
