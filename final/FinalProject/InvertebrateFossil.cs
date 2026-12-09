@@ -7,19 +7,33 @@ public class InvertebrateFossil : Fossil
         DiscoverySite discoverySite, string organismGroup, string preservedStructure)
         : base(id, name, geologicalPeriod, discoveryDate, notes, discoverySite)
     {
-        _organismGroup = organismGroup;
-        _preservedStructure = preservedStructure;
+        _organismGroup = ValidateRequiredText(organismGroup, nameof(organismGroup));
+        _preservedStructure = ValidateRequiredText(preservedStructure, nameof(preservedStructure));
+    }
+
+    public string GetOrganismGroup()
+    {
+        return _organismGroup;
+    }
+
+    public string GetPreservedStructure()
+    {
+        return _preservedStructure;
     }
 
     public void UpdateFeatures(string organismGroup, string preservedStructure)
     {
-        _organismGroup = organismGroup;
-        _preservedStructure = preservedStructure;
+        string validatedGroup = ValidateRequiredText(organismGroup, nameof(organismGroup));
+        string validatedStructure = ValidateRequiredText(preservedStructure, nameof(preservedStructure));
+
+        _organismGroup = validatedGroup;
+        _preservedStructure = validatedStructure;
     }
 
     public override string GetDescription()
     {
         return GetBasicDescription() + "\n" +
+               "Fossil type: Invertebrate\n" +
                $"Organism group: {_organismGroup}\n" +
                $"Preserved structure: {_preservedStructure}";
     }

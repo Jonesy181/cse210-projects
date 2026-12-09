@@ -11,8 +11,7 @@ public abstract class Fossil
     {
         _id = ValidateRequiredText(id, nameof(id));
         _name = ValidateRequiredText(name, nameof(name));
-        _geologicalPeriod = ValidateRequiredText(
-            geologicalPeriod, nameof(geologicalPeriod));
+        _geologicalPeriod = ValidateRequiredText(geologicalPeriod, nameof(geologicalPeriod));
 
         if (discoverySite == null)
         {
