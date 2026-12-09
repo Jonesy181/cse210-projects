@@ -7,20 +7,37 @@ public class VertebrateFossil : Fossil
         DiscoverySite discoverySite, string skeletalElement, string animalGroup)
         : base(id, name, geologicalPeriod, discoveryDate, notes, discoverySite)
     {
-        _skeletalElement = skeletalElement;
-        _animalGroup = animalGroup;
+        _skeletalElement = ValidateRequiredText(skeletalElement, nameof(skeletalElement));
+
+        _animalGroup = ValidateRequiredText(animalGroup, nameof(animalGroup));
+    }
+
+    public string GetSkeletalElement()
+    {
+        return _skeletalElement;
+    }
+
+    public string GetAnimalGroup()
+    {
+        return _animalGroup;
     }
 
     public void UpdateFeatures(string skeletalElement, string animalGroup)
     {
-        _skeletalElement = skeletalElement;
-        _animalGroup = animalGroup;
+        string validatedElement = ValidateRequiredText(skeletalElement, nameof(skeletalElement));
+
+        string validatedGroup = ValidateRequiredText(animalGroup, nameof(animalGroup));
+
+        _skeletalElement = validatedElement;
+        _animalGroup = validatedGroup;
     }
 
     public override string GetDescription()
     {
         return GetBasicDescription() + "\n" +
+               "Fossil type: Vertebrate\n" +
                $"Skeletal element: {_skeletalElement}\n" +
                $"Animal group: {_animalGroup}";
     }
+
 }

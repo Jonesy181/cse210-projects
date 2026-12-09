@@ -7,13 +7,7 @@ public abstract class Fossil
     private string _notes;
     private DiscoverySite _discoverySite;
 
-    protected Fossil(
-        string id,
-        string name,
-        string geologicalPeriod,
-        DateTime discoveryDate,
-        string notes,
-        DiscoverySite discoverySite)
+    protected Fossil(string id, string name, string geologicalPeriod, DateTime discoveryDate, string notes, DiscoverySite discoverySite)
     {
         _id = ValidateRequiredText(id, nameof(id));
         _name = ValidateRequiredText(name, nameof(name));
@@ -60,11 +54,7 @@ public abstract class Fossil
         return _discoverySite;
     }
 
-    public void UpdateDetails(
-        string name,
-        string period,
-        DateTime date,
-        string notes)
+    public void UpdateDetails(string name, string period, DateTime date, string notes)
     {
         // Check and validate before changing any existing information.
         string validatedName = ValidateRequiredText(name, nameof(name));
@@ -88,9 +78,7 @@ public abstract class Fossil
 
     public string GetBasicDescription()
     {
-        string displayedNotes = string.IsNullOrWhiteSpace(_notes)
-            ? "None"
-            : _notes;
+        string displayedNotes = string.IsNullOrWhiteSpace(_notes) ? "None" : _notes;
 
         return $"ID: {_id}\n" +
                $"Name: {_name}\n" +
@@ -100,15 +88,11 @@ public abstract class Fossil
                $"Discovery site: {_discoverySite.GetDescription()}";
     }
 
-    private static string ValidateRequiredText(
-        string value,
-        string parameterName)
+    protected static string ValidateRequiredText(string value, string parameterName)
     {
         if (string.IsNullOrWhiteSpace(value))
         {
-            throw new ArgumentException(
-                "A value is required.",
-                parameterName);
+            throw new ArgumentException("A value is required.", parameterName);
         }
 
         return value.Trim();
